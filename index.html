@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>Studio Clock</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080b12;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  letter-spacing: 2px;
+}
+
+.live {
+  color: #00e676;
+  font-size: 12px;
+}
+
+.clock {
+  background: #111824;
+  border: 1px solid #273244;
+  border-radius: 20px;
+  padding: 27px 15px;
+  margin-bottom: 18px;
+  text-align: center;
+  box-shadow: 0 8px 30px #0005;
+}
+
+.label {
+  color: #9ca3af;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.time {
+  font-size: clamp(38px, 11vw, 62px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+}
+
+.blue { color: #00e5ff; }
+.green { color: #b7ff5a; }
+.white { color: #fff; }
+
+footer {
+  text-align: center;
+  color: #8490a3;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <strong>STUDIO CLOCK</strong>
+  <span class="live">● LIVE</span>
+</header>
+
+<div class="clock">
+  <div class="label">24 HOURS DIGITAL</div>
+  <div class="time white" id="clock24">00:00</div>
+</div>
+
+<div class="clock">
+  <div class="label">24 HOURS WITH SECONDS</div>
+  <div class="time blue" id="clockSeconds">00:00:00</div>
+</div>
+
+<div class="clock">
+  <div class="label">12 HOURS AM / PM</div>
+  <div class="time green" id="clock12">12:00 AM</div>
+</div>
+
+<footer>
+  BAGHDAD / ERBIL TIME<br>
+  <span id="date"></span>
+</footer>
+
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  const options = {
+    timeZone: "Asia/Baghdad"
+  };
+
+  const getTime = (format) =>
+    new Intl.DateTimeFormat("en-GB", {
+      ...options,
+      hour: "2-digit",
+      minute: "2-digit",
+      ...(format === "seconds" ? {second: "2-digit"} : {}),
+      hourCycle: format === "12" ? "h12" : "h23"
+    }).format(now);
+
+  document.getElementById("clock24").textContent =
+    getTime("24");
+
+  document.getElementById("clockSeconds").textContent =
+    getTime("seconds");
+
+  document.getElementById("clock12").textContent =
+    new Intl.DateTimeFormat("en-US", {
+      ...options,
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    }).format(now);
+
+  document.getElementById("date").textContent =
+    new Intl.DateTimeFormat("en-US", {
+      ...options,
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    }).format(now);
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
